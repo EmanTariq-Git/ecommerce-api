@@ -4,11 +4,10 @@ const { pool } = require('./db');
 const app = express();
 app.use(express.json());
 
-// Register a new user
+
 app.post('/users', async (req, res) => {
   const { name, email } = req.body || {};
-
-  if (!name || !email) {
+ if (!name || !email) {
     return res.status(400).json({ error: 'name and email are required' });
   }
 
@@ -19,7 +18,6 @@ app.post('/users', async (req, res) => {
     );
     return res.status(201).json(result.rows[0]);
   } catch (err) {
-    // 23505 = unique violation
     if (err.code === '23505') {
       return res.status(409).json({ error: 'email already registered' });
     }
